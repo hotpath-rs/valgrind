@@ -50,6 +50,10 @@ Modifications
 
 2026-11-01  VEX/priv/guest_arm64_toIR.c (arm64 guest, "B{L} uncond")
 
+  The same fix landed earlier in CodSpeedHQ/valgrind-codspeed
+  commit 0ccc896 (2026-06-30),
+  https://github.com/CodSpeedHQ/valgrind-codspeed/commit/0ccc896a46e5be7ebfff564b584a94a2a9b51909
+
   An unconditional immediate B (without link) was given jump kind
   Ijk_Call, the same as BL. Callgrind therefore treated every plain B
   as a function call: each intra-function branch pushed a call frame,

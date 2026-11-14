@@ -7438,7 +7438,8 @@ Bool dis_ARM64_branch_etc(/*MB_OUT*/DisResult* dres, UInt insn,
       dres->whatNext = Dis_StopHere;
       /* Only BL is a call. Marking a plain B as Ijk_Call too made
          Callgrind push a call frame for every intra-function branch,
-         so inclusive costs overlapped (hotpath-rs, 2026-11-01). */
+         so inclusive costs overlapped. Same fix landed earlier in
+         CodSpeedHQ/valgrind-codspeed commit 0ccc896. */
       dres->jk_StopHere = bLink ? Ijk_Call : Ijk_Boring;
       DIP("b%s 0x%llx\n", bLink == 1 ? "l" : "",
                           guest_PC_curr_instr + simm64);
